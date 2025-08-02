@@ -1,0 +1,191 @@
+body {
+  font-family: 'Teko', sans-serif;
+  color: #e0e0e0;
+  background-color: #0d0518;
+  overflow: hidden;
+}
+
+#particle-canvas {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0; /* Lo bajamos a 0 */
+}
+
+.content-wrapper {
+  position: relative;
+  z-index: 1;
+  height: 100vh;
+  overflow-y: auto;
+  overflow-x: hidden;
+}
+
+.btn-shine {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(45deg, #8e2de2, #4a00e0);
+  transition: all 0.3s ease;
+  z-index: 10; /* Aseguramos que los botones estén por encima de las estatuas */
+}
+
+.btn-shine:hover {
+  transform: translateY(-5px) scale(1.05);
+  box-shadow: 0 10px 20px rgba(142, 45, 226, 0.4);
+}
+
+.btn-shine::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(120deg, transparent, rgba(255, 255, 255, 0.4), transparent);
+  animation: shine 4s infinite linear;
+}
+
+@keyframes shine {
+  0% { left: -100%; }
+  50% { left: 100%; }
+  100% { left: 100%; }
+}
+
+.modal {
+  position: fixed;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  background: rgba(0, 0, 0, 0.7);
+  backdrop-filter: blur(5px);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+}
+
+.modal-content {
+  background: rgba(26, 26, 46, 0.9);
+  border: 2px solid #8e2de2;
+  padding: 2rem;
+  border-radius: 1rem;
+  width: 90%;
+  max-width: 600px;
+  box-shadow: 0 0 30px #8e2de2;
+}
+
+.close-btn {
+  position: absolute;
+  top: 1rem;
+  right: 1.5rem;
+  font-size: 2.5rem;
+  color: #fff;
+  cursor: pointer;
+  transition: transform 0.3s ease, color 0.3s ease;
+}
+
+.close-btn:hover {
+  color: #ff00c1;
+  transform: scale(1.2) rotate(90deg);
+}
+
+.title-glitch {
+  font-size: 5rem;
+  font-weight: 700;
+  color: #fff;
+  text-shadow:
+    0 0 10px #fff,
+    0 0 20px #fff,
+    0 0 30px #ff00c1,
+    0 0 40px #ff00c1,
+    0 0 70px #ff00c1;
+  animation: glitch-new 5s infinite, puff-impact 3s ease-in-out infinite, neonPulse 2s infinite;
+}
+
+@keyframes glitch-new {
+  2%, 64% { transform: translate(2px, 0) skew(0deg); }
+  4%, 60% { transform: translate(-2px, 0) skew(0deg); }
+  62% { transform: translate(0, 0) skew(5deg); }
+}
+
+@keyframes puff-impact {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.15); }
+}
+
+@keyframes neonPulse {
+  0%, 100% { text-shadow: 0 0 10px #fff, 0 0 20px #fff, 0 0 30px #ff00c1, 0 0 40px #ff00c1; }
+  50% { text-shadow: 0 0 5px #fff, 0 0 10px #ff00c1, 0 0 20px #ff00c1; }
+}
+
+.big-logo {
+  height: 220px;
+  max-width: 100%;
+  object-fit: contain;
+  margin-bottom: 1.5rem;
+  animation: logo-neon-pulse 2.5s infinite alternate ease-in-out;
+}
+
+@keyframes logo-neon-pulse {
+  from { filter: drop-shadow(0 0 5px #fff) drop-shadow(0 0 15px #ff00c1) drop-shadow(0 0 30px #8e2de2); }
+  to { filter: drop-shadow(0 0 10px #fff) drop-shadow(0 0 25px #ff00c1) drop-shadow(0 0 50px #8e2de2); }
+}
+
+/* === NUEVOS ESTILOS PARA LAS ESTATUAS === */
+.statue {
+  position: absolute;
+  bottom: 0;
+  height: 80vh; /* Altura de las estatuas */
+  max-height: 700px; /* Límite para pantallas muy altas */
+  object-fit: contain;
+  z-index: 2; /* Por encima del fondo (0) y debajo del contenido (10+) */
+  pointer-events: none; /* Para que no se puedan clickear ni arrastrar */
+  animation-name: statue-neon-pulse, float-up-down;
+  animation-duration: 2.5s, 6s;
+  animation-timing-function: ease-in-out, ease-in-out;
+  animation-iteration-count: infinite, infinite;
+  animation-direction: alternate, alternate;
+}
+
+.statue-left {
+  left: 2vw; /* Posición desde la izquierda */
+  animation: slide-in-left 1.2s cubic-bezier(0.250, 0.460, 0.450, 0.940) forwards,
+             statue-neon-pulse 2.5s infinite alternate ease-in-out 1.2s,
+             float-up-down 6s infinite alternate ease-in-out 1.2s;
+}
+
+.statue-right {
+  right: 2vw; /* Posición desde la derecha */
+  animation: slide-in-right 1.2s cubic-bezier(0.250, 0.460, 0.450, 0.940) forwards,
+             statue-neon-pulse 2.5s infinite alternate ease-in-out 1.2s,
+             float-up-down 6s infinite alternate ease-in-out 1.2s;
+}
+
+/* Animación de neón para las estatuas */
+@keyframes statue-neon-pulse {
+  from { filter: drop-shadow(0 0 4px #fff) drop-shadow(0 0 12px #8e2de2) drop-shadow(0 0 25px #8e2de2); }
+  to { filter: drop-shadow(0 0 8px #fff) drop-shadow(0 0 20px #ff00c1) drop-shadow(0 0 40px #8e2de2); }
+}
+
+/* Animación de entrada deslizándose */
+@keyframes slide-in-left {
+  0% { transform: translateX(-100%); opacity: 0; }
+  100% { transform: translateX(0); opacity: 1; }
+}
+@keyframes slide-in-right {
+  0% { transform: translateX(100%); opacity: 0; }
+  100% { transform: translateX(0); opacity: 1; }
+}
+
+/* Animación de flotación suave */
+@keyframes float-up-down {
+  0% { transform: translateY(0); }
+  100% { transform: translateY(-20px); }
+}
+
+/* Ocultar estatuas en pantallas pequeñas para no saturar */
+@media (max-width: 1024px) {
+  .statue {
+    display: none;
+  }
+}
